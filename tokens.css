@@ -1,0 +1,21 @@
+/* Design tokens for Hari's Portfolio. The same values are in the design system. Change a value here and the whole site follows. */
+:root{
+  /* colour, on black */
+  --ground:#000000;--panel:#0b0b0b;--panel-raised:#1b1b1b;
+  --ink:#ffffff;--ink-soft:#dcdcdc;--ink-quiet:#ababab;--ink-placeholder:#8c8c8c;
+  --accent:#9fbdb9;--accent-mark:#6b8a87;
+  --line:#3a3a3a;--line-strong:#6a6a6a;--wire:#999999;--wire-lit:#e6e6e6;
+  --focus:#6aa8ff;
+  /* type: sizes are set at a 1440 wide window */
+  --font-display:Urbanist,system-ui,sans-serif;--font-text:Inter,system-ui,sans-serif;
+  --size-display:64px;--size-title:44px;--size-heading:27px;--size-subheading:21px;--size-lead:18px;--size-body:16px;--size-small:14px;
+  /* spacing, corners */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:40px;--space-7:64px;
+  --radius-sm:10px;--radius-md:14px;--radius-lg:26px;--radius-pill:999px;
+  --target:44px;
+  /* light */
+  --glow-rest:0 0 14px #ffffff66,0 0 46px #ffffff33;
+  /* motion */
+  --time-feedback:.15s;--time-change:.45s;--time-enter:.85s;
+  --ease-settle:cubic-bezier(.22,1,.36,1);--ease-fade:cubic-bezier(.33,0,.3,1);
+}

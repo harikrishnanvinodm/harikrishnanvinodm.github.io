@@ -1,0 +1,57 @@
+/* Shared parts from the design system: button, skip link, top bar links, menu, get in touch, pause */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--target);padding:0 var(--space-5);border:1.5px solid var(--ink);border-radius:var(--radius-pill);background:var(--ink);color:#000;font:700 var(--size-body)/1.2 var(--font-text);text-decoration:none;cursor:pointer;transition:background var(--time-feedback),color var(--time-feedback),border-color var(--time-feedback)}
+.btn:hover{background:var(--ink-soft);border-color:var(--ink-soft)}
+.btn.second{background:#000a;color:var(--ink);border-color:var(--ink-quiet)}.btn.second:hover{border-color:var(--ink);background:var(--panel-raised)}
+.btn:focus-visible,.skip:focus-visible,nav button:focus-visible,#menu:focus-visible,#menulist button:focus-visible,#pause:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:fixed;z-index:20;left:var(--space-4);top:var(--space-2);transform:translateY(-80px)}.skip:focus{transform:none}
+nav button{position:relative;min-width:115px;min-height:var(--target);padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;white-space:nowrap;text-align:center;cursor:pointer}
+nav button:after{content:"";position:absolute;left:50%;bottom:8px;width:64%;height:2px;border-radius:2px;background:currentColor;transform:translateX(-50%) scaleX(0);transition:transform var(--time-change) var(--ease-settle)}nav button:hover:after,nav button[aria-current]:after{transform:translateX(-50%)}
+#menu,#menulist{display:none}
+#menulist{position:fixed;z-index:9;top:56px;left:0;right:0;padding:var(--space-3) var(--space-4) var(--space-5);background:#000;color:var(--ink);border-bottom:1px solid var(--line-strong)}
+#menulist button{display:flex;align-items:center;width:100%;min-height:52px;padding:0 var(--space-2);border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:600 var(--size-lead)/1.3 var(--font-text);text-align:left;cursor:pointer}#menulist button:last-child{border:0}#menulist [aria-current]{color:var(--accent)}
+.unseen{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#cube3{width:100%;height:100%;overflow:visible;pointer-events:none}.word{stroke:none;font-family:var(--font-display);font-weight:800;letter-spacing:-.01em;text-anchor:middle;pointer-events:none}/* phones: this staircase is left out, so the words on its cube are always clear */.slim .st4,.slim [class^=l4_],.slim .word.wide,html:not(.slim) .word.slim{display:none}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+#contact{z-index:4;visibility:hidden;width:min(760px,calc(100vw - 40px));padding:var(--space-7) var(--space-6);text-align:center;background:var(--panel);border:1.6px solid var(--wire-lit);border-radius:var(--radius-lg);box-shadow:var(--glow-rest)}
+#hlogo{height:clamp(96px,calc(120px*var(--u)),150px);margin-bottom:var(--space-5)}#hlogo svg{display:block;height:100%;margin:0 auto}@media(max-height:560px){#hlogo{display:none}}
+#contact h2{margin:0;font:900 clamp(38px,calc(64px*var(--u)),80px)/1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}#contact p{margin:var(--space-4) auto 0;max-width:34em;font:500 var(--size-lead)/1.5 var(--font-text);color:var(--ink-soft);text-wrap:balance}#contact .row{justify-content:center;margin-top:var(--space-6)}
+#pause{position:fixed;z-index:7;left:var(--space-3);bottom:var(--space-3);width:var(--target);height:var(--target);padding:0;display:grid;place-items:center;border:1.5px solid var(--line-strong);border-radius:50%;background:#000c;color:var(--ink);cursor:pointer}#pause:hover{border-color:var(--ink)}#pause svg{width:16px;height:16px;fill:currentColor}.reading #pause{visibility:hidden}.reading.loops #pause{visibility:visible;z-index:9}
+.still #stage *{animation-play-state:paused!important}
+#stage{transition:opacity .2s}.jump #stage{opacity:0;transition:none}
+.tag{position:absolute;left:20px;top:18px;padding:5px 12px;border-radius:var(--radius-pill);background:#000d;color:#fff;font:600 16px/1.4 var(--font-text)}
+@media(max-width:820px){nav{display:none}#menu{display:inline-flex;align-items:center;min-height:var(--target);padding:0 var(--space-3);border:0;background:none;color:inherit;font:700 var(--size-body)/1 var(--font-text);cursor:pointer}#menulist.open{display:block}}
+@media(max-width:599px){header:not(.light){background:#000d}#pause{display:none}#contact{padding:var(--space-6) var(--space-5)}}
+@media(prefers-reduced-motion:reduce){#pause,#menulist .motion{display:none!important}#stage,nav button:after{transition:none}}
+
+/* Song Radar: the two loops from the Figma prototype. Four frames, 0.3s each. They stop with Pause motion and for reduced motion. */
+.sr-ring{animation:sr-ring 1.2s linear infinite}.sr-beam{animation:sr-beam 1.2s linear infinite}
+@keyframes sr-ring{0%,100%{transform:scale(1)}25%{transform:scale(.9)}50%{transform:scale(.9405)}75%{transform:scale(.8464)}}
+@keyframes sr-beam{0%{transform:rotate(-11.73deg) scale(1)}25%{transform:rotate(90deg) scale(.9)}50%{transform:rotate(180deg) scale(.9405)}75%{transform:rotate(270deg) scale(.8464)}100%{transform:rotate(348.27deg) scale(1)}}
+.sr-b0{animation:sr-b0 1.2s ease-out infinite}.sr-b1{animation:sr-b1 1.2s ease-out infinite}.sr-b2{animation:sr-b2 1.2s ease-out infinite}.sr-b3{animation:sr-b3 1.2s ease-out infinite}.sr-b4{animation:sr-b4 1.2s ease-out infinite}
+@keyframes sr-b0{0%,100%{transform:none}25%{transform:scale(.879)}50%{transform:scale(1.057)}75%{transform:scale(1.079)}}
+@keyframes sr-b1{0%,100%{transform:none}25%{transform:scale(.903)}50%{transform:scale(1.021)}75%{transform:scale(.966)}}
+@keyframes sr-b2{0%,100%{transform:none}25%{transform:scale(.757)}50%{transform:scale(1.015)}75%{transform:scale(.963)}}
+@keyframes sr-b3{0%,100%{transform:none}25%{transform:scale(.828)}50%{transform:scale(.947)}75%{transform:scale(.911)}}
+@keyframes sr-b4{0%,100%{transform:none}25%{transform:scale(.733)}50%{transform:scale(.967)}75%{transform:scale(.975)}}
+.still [class*=sr-]{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){[class*=sr-]{animation:none}}
+/* Song Radar: the animated walkthrough at the end fills one screen under the top bar */
+.flow{height:calc(100vh - 56px);height:calc(100svh - 56px);min-height:460px;background:#8cc1ea}
+/* Jugnu: the scroll walkthrough is one screen that stays put while its steps scroll past; --run comes from WALK in jugnu-walk.js */
+.seg.walk{height:calc(100vh - 56px + var(--run));height:calc(100svh - 56px + var(--run));overflow:visible;background:#cbeaf3}.walkbox{position:absolute;inset:0}
+.reading.in-flow #pause{visibility:hidden}   /* the walkthrough has its own pause button */
+
+/* A visual break fills one screen under the top bar, whatever the window's shape. .cover spans it edge to edge; .fit is a row of pictures centred in the lower part of the screen, behind the section title. */
+.seg.fill{height:max(460px,calc(100vh - 56px))!important;height:max(460px,calc(100svh - 56px))!important}.fill>.l{inset:0!important;width:auto!important;height:auto!important}
+.set.cover{inset:0!important;width:auto!important;height:auto!important}
+.set.fit{--band:20.486cqw;left:0!important;width:100%!important;height:auto!important;aspect-ratio:var(--w);top:calc(var(--band) + max(0px,(100svh - 56px - var(--band) - 5cqw - 100cqw/var(--w))/2))!important}
+@media(max-width:899px) and (orientation:portrait){.seg.fill{height:var(--h)!important;min-height:0}.set.fit{top:var(--band)!important}}
+/* Pages that hold still between scrolls, desktop only. --stay is set in jugnu-hold.js; --top and --lift are worked out in projects.js */
+@media(min-width:900px){.pause-page:not(.tall):after{content:"";display:block;height:var(--stay)}.pause-page:not(.tall)>.seg{position:sticky;top:var(--top,56px)}.pause-page>.seg{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}.pause-page>.seg>.set:not(.cover):not(.fit){translate:0 var(--lift,0)}}
+
+/* Jugnu follows Material 3: a level 2 top bar, a floating rail with a pill for the current part, and state layers. The class m3 is set in projects.js from page.m3 */
+.m3.reading header{box-shadow:0 1px 2px #0000004d,0 2px 6px 2px #00000026}
+.m3.reading nav button{border-radius:99px;transition:background .2s}.m3.reading nav button:hover{background:#19191914}.m3.reading nav button:active{background:#1919191a}.m3.reading nav button:after{height:3px;bottom:0;width:56%;border-radius:3px 3px 0 0}
+.m3 #dots{width:48px;border-radius:28px;box-shadow:0 4px 8px 3px #00000026,0 1px 3px #0000004d}.m3 #dots button{width:48px}.m3 #dots button:before{left:21px}
+.m3 #dots .at:before{left:8px;top:2px;width:32px;height:20px;border-radius:10px;box-shadow:none}.m3 #dots .at:after{left:20px;right:auto;top:8px;width:8px;height:8px;border-radius:50%;background:var(--pill)}
+.m3 #dots button:not(.at):hover:before{left:16px;top:4px;width:16px;height:16px;border-radius:8px;transition:.2s cubic-bezier(.2,0,0,1)}.m3 #dots span{right:56px;border-radius:4px}
