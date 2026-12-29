@@ -62,7 +62,7 @@ h1 span,#work span{display:inline-block;transform-origin:50% 60%}
 .door .cap b+b{--ny:2px;animation:nudge 1.6s ease-in-out infinite}.still .door .cap b+b{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.door .cap b+b{animation:none}}
 .door .soon1{position:absolute;margin:0;left:7px;top:7px;padding:3px 7px;border-radius:6px;background:#000c;border:1px solid var(--line-strong);color:var(--ink);font:600 calc(var(--cap)*.72)/1.3 var(--font-text);letter-spacing:.02em}
 #spark{width:100%;height:100%;overflow:visible;pointer-events:none}
-@media(max-width:820px){#shade{background:linear-gradient(#0000 43%,#000b 47%,#000b 55%,#0000 59%)}}
+@media(max-width:820px){#shade{background:linear-gradient(#0000 calc(var(--hy) - 90px),#000d calc(var(--hy) - 16px),#000d calc(var(--hb) + 12px),#0000 calc(var(--hb) + 70px))}}
 @media(max-width:599px){#mountain{height:100%;object-fit:cover}#portrait{left:var(--px);top:auto;bottom:0;width:var(--pw);height:auto}}
 /* My journey: cutouts that fold into cubes */
 #journey{position:absolute;inset:0;width:100%;height:100%;z-index:2;visibility:hidden;pointer-events:none;overflow:hidden}
@@ -171,7 +171,7 @@ $('far').innerHTML=`<style>${far.css}${calm?'#far path{animation-play-state:paus
 const HALO=[[27,.025],[22,.03],[17,.04],[12,.06],[8,.09],[4.5,.2]];
 $('halo').innerHTML=HALO.map(()=>'<path/>').join('');const halo=[...$('halo').children];
 let fog=null;try{fog=createFog($('fogBehind'),$('fogFront'))}catch(e){console.warn('fog off',e)}
-let endY=0,slim=false,touchOn=false;const TAIL=1.25;                                           // the last project, then Get in Touch
+let endY=0,slim=false,touchOn=false,aside=0;const TAIL=1.25;                                           // the last project, then Get in Touch
 let FW=0,FH=0,foggy=0,framed=true;
 const LEN=.8;                                                        // how much scrolling the scenes take: 1 is the full length, lower is quicker
 const ROOM=44;                                                       // space around the About cube, in px: raise it for a smaller cube
@@ -354,7 +354,7 @@ function scene2(now){
   const p=clamp(y/4.6),ret=clamp((y-4.45)/2.7),gat=clamp((y-7)/2.1),out=y>4.45;
   const sec=(now-born)/1000,dt=Math.min(.033,(now-last)/1000||0),s=Math.max(vw/1440,vh/1009),[bx,by,w,d,h]=scene.hero;
   const HX=720+bx*26,HY=497+by*26;                                   // main cube in the 1440 x 1009 design
-  const ox=vw/2-s*mix(720,HX-26,clamp((1000-vw)/500)),oy=(vh-1009*s)/2;
+  const ox=vw/2-s*mix(720,HX-26,clamp((1000-vw)/500))+aside,oy=(vh-1009*s)/2;
   last=now;cubeBox.top=$('stage').getBoundingClientRect().top;hover(dt);if(y<1)headline(h1,letters,SURGE.map(s=>sec%11-s),dt,U);
   // the centre title fires as soon as it has arrived, then again every 4 seconds
   const seen=y>8.5&&y<10.2;if(!seen)titleAt=0;else if(!titleAt)titleAt=sec;titleT=seen?(sec-titleAt)%4-.45:-9;
@@ -431,9 +431,11 @@ function size(){
   for(const [n,v] of Object.entries({u:U,t,n:clamp(a,.68,1.6),edge:edge+'px',bar:(vw<700?22:64*Math.max(1,a))+'px',logo:clamp(30*a,22,30)+'px',fw:FW+'px',fh:FH+'px',pw:1440*k+'px',px:vw*.72-1075*k+'px'}))R.setProperty('--'+n,v);
   slim=mix(720,694+scene.hero[0]*26,clamp((1000-vw)/500))+vw/s/2<1270;document.documentElement.classList.toggle('slim',slim);
   h1.style.left=edge+'px';h1.style.top=(vh-1009*s)/2+468*s+'px';
-  // side by side they are as wide as the headline; on phones the second one goes under the first
-  {const k=vw<700?1:0,top=h1.offsetTop+h1.offsetHeight+(k?16:24),room=vh-top-(small?32:24),bx=doors.map(o=>{const W=o.W=o.wide[k],a=-o.yaw*Math.PI/180,p=12*Math.PI/180;return[W*Math.cos(a)+DEEP*Math.sin(a),FACE*Math.cos(p)+(W*Math.sin(a)+DEEP*Math.cos(a))*Math.sin(p)]}),wide=k?Math.max(bx[0][0],bx[1][0]):bx[0][0]+bx[1][0]+GAP,tall=k?bx[0][1]+bx[1][1]+28:bx[0][1]+4,S=Math.max(.3,Math.min(Math.min(h1.offsetWidth,vw-2*edge)/wide,room/tall));
+  // side by side they are as wide as the headline; on phones the second one goes under the first.
+  // The headline and the two cubes are one group: against the left margin, centred between the top bar and the bottom of the screen
+  {const k=vw<700?1:0,air=k?16:28,room=vh-56-h1.offsetHeight-air-(small?56:64),bx=doors.map(o=>{const W=o.W=o.wide[k],a=-o.yaw*Math.PI/180,p=12*Math.PI/180;return[W*Math.cos(a)+DEEP*Math.sin(a),FACE*Math.cos(p)+(W*Math.sin(a)+DEEP*Math.cos(a))*Math.sin(p)]}),wide=k?Math.max(bx[0][0],bx[1][0]):bx[0][0]+bx[1][0]+GAP,tall=k?bx[0][1]+bx[1][1]+28:bx[0][1]+4,S=Math.max(.3,Math.min(Math.min(h1.offsetWidth,vw-2*edge)/wide,room/tall)),start=56+(vh-56-h1.offsetHeight-air-tall*S)/2,top=start+h1.offsetHeight+air;h1.style.top=start+'px';R.setProperty('--hy',start+'px');R.setProperty('--hb',start+h1.offsetHeight+'px');
   doors.forEach((o,i)=>{o.S=S;o.w=bx[i][0]*S;o.h=bx[i][1]*S;const e=o.b.style;e.width=o.w+'px';e.height=o.h+'px';e.left=edge+(i&&!k?(bx[0][0]+GAP)*S:0)+'px';e.top=top+(i?k?(bx[0][1]+28)*S:(bx[0][1]-bx[1][1])*S/2:0)+'px';e.setProperty('--cap',clamp(15/S,15,k?20:17)+'px')})}
+  aside=vw<830?0:Math.max(0,edge+h1.offsetWidth+16*s-(vw/2-s*mix(720,720+scene.hero[0]*26-26,clamp((1000-vw)/500))+701*s));
   $('contact').style.left=(vw-$('contact').offsetWidth)/2+'px';$('contact').style.top=56+(vh-56-$('contact').offsetHeight)/2+'px';
   const b=$('about').style;b.left=(small?28:196*f)+'px';b.top=(small?84:170*f)+'px';
   if(fog){fog.size(FW,FH);foggy=0}
