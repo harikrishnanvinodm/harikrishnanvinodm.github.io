@@ -64,7 +64,7 @@ function buildPage(sheet, project, open, root) {
   const glide = root.glide ||= glider(root); glide.stop();
   document.documentElement.classList.toggle('loops', !!(page && page.loops)); document.documentElement.classList.toggle('m3', !!(page && page.m3));    // a page with looping motion keeps the pause button
   sheet.replaceChildren(); sheet.style.background = page ? page.bg : '#000';
-  if (!page) { sheet.append(make('div', 'soon', `<img src="${file}.jpg" alt=""><h3>${name}</h3><p>${what}</p><p class="note">Project page coming soon</p>`)); return null; }
+  if (!page) { sheet.append(make('div', 'soon', `<img src="${file}.jpg" alt=""><h3>${name}</h3><p>${what}</p><p class="note">Project page coming soon</p>`)); if (NEXT[file]) nextCubes(sheet.appendChild(make('div', 'nextbox')), file, open, root); return null; }
   let dead = false; const flows = [], sets = [], still = [], put = (where, l) => { const w = [], e = layer(l, w); where.append(e); if (w.length) still.push({ e, w }); return e; };
   const addSet = (where, s) => {
     const e = make('section', 'set'), w = []; e.setAttribute('aria-label', s.n);
@@ -81,6 +81,7 @@ function buildPage(sheet, project, open, root) {
       near.observe(box); flows.push({ stop: () => near.disconnect() }); return box;
     }
     if (g.live) { box.style.height = ''; box.dataset.live = g.live; box.setAttribute('role', 'region'); box.setAttribute('aria-label', g.n); flows.push(liveSection(g.live, box.appendChild(make('div', 'livebox')), root)); return box; }          // a section built from live parts (metaphora-parts.js)
+    if (g.next) { box.style.height = ''; if (g.bg) box.style.background = g.bg; box.setAttribute('role', 'region'); box.setAttribute('aria-label', g.n); flows.push(nextCubes(box.appendChild(make('div', 'nextbox' + (page.light && g.next === 'jugnu' ? ' ink' : ''))), g.next, open, root)); return box; }   // two cubes that lead to other projects (next.js)
     if (g.maps) { box.style.height = ''; box.id = 'jugnu-' + g.maps; box.setAttribute('role', 'region'); box.setAttribute('aria-label', g.n); flows.push(jugnuMap(g.maps, box.appendChild(make('div', 'mapbox')), root)); return box; }
     if (g.walk) {                                             // the scroll walkthrough, also built shortly before it scrolls into view
       box.classList.add('walk'); box.dataset.film = g.walk; box.style.setProperty('--run', WALK[g.walk] * WALK.px + 'px'); box.style.height = ''; box.setAttribute('role', 'region'); box.setAttribute('aria-label', g.n);
@@ -97,7 +98,7 @@ function buildPage(sheet, project, open, root) {
     less.onclick = () => { set(false); glide.stop(); root.scrollTop = box.offsetTop - 56; setTimeout(look, 520); }; set(false); return box;
   });
   // pages that hold still: each sits in a slightly taller box and sticks there. A page taller than the window scrolls normally (class tall)
-  const stops = !page.stay ? segs : segs.map((box, i) => { const g = page.segs[i]; if (g.walk) return box; const w = make('div', 'pause-page'); w.style.setProperty('--stay', page.stay); w.style.background = box.style.background = g.p[0]?.g || ''; box.replaceWith(w); w.append(box); return w; });
+  const stops = !page.stay ? segs : segs.map((box, i) => { const g = page.segs[i]; if (g.walk || g.next) return box; const w = make('div', 'pause-page'); w.style.setProperty('--stay', page.stay); w.style.background = box.style.background = g.p[0]?.g || ''; box.replaceWith(w); w.append(box); return w; });
   const fitPages = () => segs.forEach((box, i) => { const g = page.segs[i]; if (stops[i] === box) return; const room = root.clientHeight - 56; box.style.setProperty('--lift', g.fill || g.maps ? '0px' : Math.max(0, (room - g.h * root.clientWidth / 1440) / 2) + 'px'); stops[i].classList.toggle('tall', box.offsetHeight > room + 1); box.style.setProperty('--top', Math.min(56, root.clientHeight - box.offsetHeight) + 'px'); });
   if (page.stay) { const ro = new ResizeObserver(fitPages); segs.forEach((b) => ro.observe(b)); ro.observe(root); flows.push({ stop: () => ro.disconnect() }); fitPages(); }
   // ---- which sections to load, and which to play ----

@@ -54,6 +54,13 @@ nav{display:flex;gap:40px;font-weight:500;font-size:16px;line-height:145%;letter
 #shade{width:100%;height:100%;pointer-events:none;background:linear-gradient(90deg,#000b,#0009 36%,#0000 50%)}
 h1,#work{margin:0;font:900 calc(64px*var(--u))/1 var(--font-display);letter-spacing:-.02em;white-space:nowrap;cursor:default}
 h1 span,#work span{display:inline-block;transform-origin:50% 60%}
+/* The two cubes under the headline: a long one with the project covers, which opens Selected Works, and the design process, still to be built */
+.door{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;border-radius:var(--radius-md)}#explore{cursor:pointer}#explore:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.door svg.w{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}.door .card{display:block;height:150px;cursor:inherit}.door .reel{position:absolute;margin:0;left:5px;right:5px;top:5px;height:116px;border-radius:6px;overflow:hidden;background:#0b0b0b}
+.door .reel img{left:0;top:0;width:150px;height:116px;border-radius:0}.door .reel svg{position:absolute;inset:0;width:100%;height:100%}
+.door .cap{position:absolute;margin:0;left:0;right:0;top:121px;height:29px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.door .cap b{font-size:var(--cap);line-height:1.2;letter-spacing:-.01em}
+.door .cap b+b{--ny:2px;animation:nudge 1.6s ease-in-out infinite}.still .door .cap b+b{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.door .cap b+b{animation:none}}
+.door .soon1{position:absolute;margin:0;left:7px;top:7px;padding:3px 7px;border-radius:6px;background:#000c;border:1px solid var(--line-strong);color:var(--ink);font:600 calc(var(--cap)*.72)/1.3 var(--font-text);letter-spacing:.02em}
 #spark{width:100%;height:100%;overflow:visible;pointer-events:none}
 @media(max-width:820px){#shade{background:linear-gradient(#0000 43%,#000b 47%,#000b 55%,#0000 59%)}}
 @media(max-width:599px){#mountain{height:100%;object-fit:cover}#portrait{left:var(--px);top:auto;bottom:0;width:var(--pw);height:auto}}
@@ -99,6 +106,7 @@ h1 span,#work span{display:inline-block;transform-origin:50% 60%}
 @media(max-width:699px){.cv{padding:26px 20px}.cv h2{font-size:42px}.cv .hd,.cg,.k3{grid-template-columns:1fr;gap:22px}.cv .hd{gap:16px}.cf{justify-self:stretch;grid-auto-flow:row;grid-auto-columns:auto}.cf>div{padding:10px 16px}.cf>div+div{border-left:0;border-top:1px solid var(--line)}.cv{font-size:16px}}
 /* Project page: opens out of its cube */
 #page{position:fixed;inset:0;z-index:8;overflow-y:auto;overscroll-behavior:contain;background:#000;opacity:0;visibility:hidden;outline:none}
+#veil{position:fixed;left:0;right:0;z-index:8;overflow:hidden}#veil>i{position:absolute;inset:0;background:#000;opacity:0}
 #page.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease-fade)}#page.off{transition:opacity .45s var(--ease-fade),visibility 0s .45s}
 #sheet{container-type:inline-size;padding-top:56px;min-height:100%}
 .seg,.pane{position:relative;overflow:hidden}.set{position:absolute}.l{position:absolute}
@@ -150,9 +158,10 @@ h1 span,#work span{display:inline-block;transform-origin:50% 60%}
   <div id="shade"></div>
   <svg id="spark" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" stroke-opacity=".12" stroke-width="16"/><path pathLength="100" stroke-opacity=".3" stroke-width="9"/><path pathLength="100" stroke-width="3.5"/></g></svg>
   <h1 aria-label="Connecting ideas with meaning">CONNECTING IDEAS<br>WITH MEANING</h1><p class="unseen">Product design, user experience, user interface, system thinking.</p>
+  <button id="explore" class="door" aria-label="Explore projects"></button><div id="process" class="door" role="img" aria-label="My design process, coming soon"></div>
   <section id="contact" aria-labelledby="touch"><div id="hlogo" data-speed="1"></div><h2 id="touch">LET’S GET IN TOUCH</h2><p>You’ve seen all four sides of me. Two are still blank.<br>Fancy filling one together?</p><div class="row"><a class="btn" href="mailto:harikrishnan_v@nid.edu">Email me</a><a class="btn second" href="https://www.linkedin.com/in/harikrishnan-vinod-m/" target="_blank" rel="noopener">LinkedIn</a><a class="btn second" href="https://www.behance.net/harikrivinod1" target="_blank" rel="noopener">Behance</a></div></section>
 </div></div>
-<script src="h-logo.js"></script><script src="scene.js"></script><script src="world.js"></script><script src="journey.js"></script><script src="pages.js"></script><script src="jugnu-space.js"></script><script src="jugnu-research.js"></script><script src="jugnu-breaks.js"></script><script src="jugnu-sections.js"></script><script src="jugnu-system.js"></script><script src="jugnu-chat.js"></script><script src="jugnu-ask.js"></script><script src="jugnu-walk.js"></script><script src="jugnu-maps.js"></script><script src="jugnu-hold.js"></script><script src="jugnu-m3.js"></script><script src="metaphora.js"></script><script src="radar-flow.js"></script><script src="projects.js"></script><script src="fog.js"></script>
+<script src="h-logo.js"></script><script src="scene.js"></script><script src="world.js"></script><script src="journey.js"></script><script src="pages.js"></script><script src="jugnu-space.js"></script><script src="jugnu-research.js"></script><script src="jugnu-breaks.js"></script><script src="jugnu-sections.js"></script><script src="jugnu-system.js"></script><script src="jugnu-chat.js"></script><script src="jugnu-ask.js"></script><script src="jugnu-walk.js"></script><script src="jugnu-maps.js"></script><script src="jugnu-hold.js"></script><script src="jugnu-m3.js"></script><script src="metaphora.js"></script><script src="radar-flow.js"></script><script src="projects.js"></script><script src="fog.js"></script><script src="next.js"></script>
 <script>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scene=buildScene({playing:!calm}),far=buildDrift(),born=performance.now();
@@ -210,6 +219,27 @@ const split=el=>{const letters=[];
 const letters=split(h1),workLetters=split($('work'));
 const SURGE=[2.35,8.35],RUN=1.15;                                  // timed to reach the main cube as it lights up
 const wave=t=>t<-.4||t>1.1?0:t<0?-(1+t/.4):t<.09?t/.09*2-1:Math.exp(-(t-.09)*3.4); // -1 charging, 1 flash, then fades
+// ---- the two cubes under the headline. Sizes are in units: every face is 150 high ----
+// HOLD: seconds between two covers. wide: how long each cube is, on computers and then on phones. yaw: how far it is turned
+const HOLD=2.8,covers=PROJECTS.filter(q=>PAGES[q[2]]).map(q=>q[2]),FACE=150,DEEP=90,TILE=156,GAP=40;   // GAP: the space between the two
+const doors=[['explore',[440,440],-13,`${covers.map(f=>`<img src="${f}.jpg" alt="">`).join('')}`,'<b>Explore projects</b><b aria-hidden="true">↓</b>',''],
+  ['process',[165,215],-19,'<svg viewBox="0 0 155 116" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M77.5 32l27 15.5v31l-27 15.5-27-15.5v-31zM50.500 47.500l27 15.500 27-15.500M77.500 63v31" stroke-dasharray="4 4" opacity=".75"/></svg>','<b>My design process</b>','<span class="soon1">Coming soon</span>']].map(([id,wide,yaw,reel,cap,tag],i)=>{
+  const b=$(id),o={b,i,wide,yaw,n:0,v:0,S:1,W:wide[0]};b.innerHTML=`<svg class="w" aria-hidden="true"><path/></svg><span class="card"><span class="reel">${reel}</span>${tag}<span class="cap">${cap}</span></span><svg class="w" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linejoin="round">${HALO.map(()=>'<path/>').join('')}</g><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path/><path/></g></svg>`;return parts(o,b)});
+function parts(o,b){const [a,c]=b.querySelectorAll('svg.w');return Object.assign(o,{solid:a.firstElementChild,card:b.querySelector('.card'),pics:[...b.querySelectorAll('.reel img')],halo:[...c.children[0].children],lines:[...c.children[1].children]})}
+function paintDoor(o,A,H,D,th,pi,cx,cy,R,glow){                       // the card keeps its height in units, so a longer face shows more covers
+  const q=cuboid(A,H,D,th,pi,cx,cy,R),z=H/FACE,v=Math.round(26*glow)+6,t=Math.round(200+55*Math.min(1,glow)),C=o.card.style;
+  o.solid.setAttribute('d',q.edge);o.solid.setAttribute('fill',`rgb(${v},${v},${v})`);o.lines[0].setAttribute('d',q.edge);o.lines[1].setAttribute('d',q.inner);o.lines[1].style.opacity=q.side;for(const l of o.lines){l.setAttribute('stroke',`rgb(${t},${t},${t})`);l.setAttribute('stroke-width',1.6+glow*.6)}
+  o.halo.forEach((l,j)=>{l.setAttribute('d',q.edge);l.setAttribute('stroke-width',HALO[j][0]*clamp(H/190,.45,1.4));l.setAttribute('stroke-opacity',HALO[j][1]*glow)});
+  C.width=A/z+'px';C.transform=`matrix(${z*q.c},${-z*q.s*q.sp},0,${z*q.cp},${q.tl.x},${q.tl.y})`;C.borderRadius=q.R/z+'px';return q}
+function drawDoors(sec,dt,head){
+  for(const o of doors){
+    show(o.b,o.gone?0:head);o.b.style.pointerEvents=head>.6&&!zoom?'auto':'none';if(head<.004)continue;
+    const to=o.b.matches(':hover,:focus-visible')?1:0,sway=calm?0:1,S=o.S;if(calm)o.n=to;else{o.v+=((to-o.n)*170-o.v*15)*dt;o.n+=o.v*dt}
+    const n=clamp(o.n),z=S*(1+.03*o.n),th=(o.yaw+sway*Math.sin(sec*.45+o.i*1.7)*3)*(1-.6*n)*Math.PI/180,pi=12*(1-.5*n)*Math.PI/180,cx=o.w/2,cy=o.h/2+sway*Math.sin(sec*.8+o.i*1.6)*3,glow=Math.max(.35,n);
+    o.b.style.transform=`translateY(${-(1-head)*60}px)`;paintDoor(o,o.W*z,FACE*z,DEEP*z,th,pi,cx,cy,9*z,glow);o.pose={th,pi,cx,cy,z,glow};
+    if(!o.pics.length)continue;const N=covers.length,k=calm?0:sec/HOLD,m=Math.floor(k),at=m+io(k-m,0,.3);   // the covers move on by one, then wait
+    o.pics.forEach((e,j)=>{let x=((j-at)%N+N)%N;if(x>N-1)x-=N;e.style.transform=`translateX(${x*TILE}px)`;e.style.visibility=x>-1&&x*TILE<o.W?'inherit':'hidden'})}
+}
 // ---- hover: a spring for each block ----
 const bolts=[0,1].map(()=>{const b=$('spark').cloneNode(true);b.removeAttribute('id');b.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;visibility:hidden';$('stage').append(b);return b});
 const push={};document.querySelectorAll('[data-push]').forEach(e=>{const k=e.dataset.push;(push[k]??={els:[],n:0,v:0,dx:0,dy:0}).els.push(e)});
@@ -221,7 +251,7 @@ document.documentElement.addEventListener('pointerleave',()=>{mouse.live=false;m
 addEventListener('pointerup',e=>{if(e.pointerType!='mouse'){mouse.live=false;mouse.x=-1e4}});
 let drawn=[];const probe=document.createElement('canvas').getContext('2d');
 function under(){                                                   // which block is the pointer on, front to back?
-  if(!mouse.live)return null;
+  if(!mouse.live||doors.some(o=>o.b.matches(':hover')))return null;
   const mx=mouse.x,my=mouse.y-cubeBox.top;
   for(const o of [...journey.cubes,...projects].sort((a,b)=>b.z-a.z))if(o.shape&&probe.isPointInPath(o.shape,mx,my))return o;if(tj>.3&&tj<JL-.3)return null;
   if(worldOn)for(let i=drawn.length-1;i>=0;i--){const o=drawn[i];if(o.path&&probe.isPointInPath(o.path,mx,my))return o.hero?'main':o}
@@ -318,7 +348,7 @@ const follow={t:0,y:null};let titleAt=0,titleT=-9,odd=false,y=0,forced=null,vw=0
 const show=(el,o)=>{el.style.opacity=o;el.style.visibility=o<.004?'hidden':'visible'};
 // The journey sits between the pull back from About and Selected Works: the rest of the scene waits at J0 while it plays.
 const J0=6.9;let JL=0,tj=0;const raw=v=>v>J0?v+JL:v,journey=buildJourney($('stage'),{cuboid,HALO,split,headline,clamp,mix,seg,io,calm,len:LEN,open:id=>{openAt(id);if(op&&!op.page)op.t-=850}});
-function draw(now){const all=y;tj=clamp(y-J0,0,JL);y-=tj;scene2(now);y=all}
+function draw(now){if(resting)return;const all=y;tj=clamp(y-J0,0,JL);y-=tj;scene2(now);y=all}
 function scene2(now){
   // y is the scroll position in screen heights: opening, pull back, projects gather, then travel past them
   const p=clamp(y/4.6),ret=clamp((y-4.45)/2.7),gat=clamp((y-7)/2.1),out=y>4.45;
@@ -365,7 +395,7 @@ function scene2(now){
     face.style.opacity=wa*jc;$('frame').style.clipPath=ret?`path('${q.edge}')`:'';face.style.transform=p>.8&&!ret?`translate(${Math.round(q.tl.x)}px,${Math.round(q.tl.y)}px)`:`matrix(${a},${b},0,${e},${q.tl.x},${q.tl.y})`;
     face.style.borderRadius=q.R/kx+'px';$('dark').style.opacity=1-lit;   // switches on like a screen
     $('about').style.opacity=seg(p,.57,.66);text.forEach((e,i)=>{const t=seg(p,.6+i*.03,.68+i*.03);e.style.opacity=t;e.style.transform=t<1?`translateY(${(1-t)*28}px)`:''});
-    if(fog){                                                             // pointer position on the tilted screen
+    if(fog&&!(zoom&&out)){                                                             // pointer position on the tilted screen
       const X=mouse.x-q.tl.x,Y=mouse.y-cubeBox.top-q.tl.y,u=X/a;
       if((!calm||!foggy||mouse.live)&&(pull<.5||(odd=!odd)))fog.draw(calm?9:sec+9,pull<.5?dt:dt*2,mouse.live&&lit>.3?{x:u/FW,y:(Y-b*u)/e/FH}:null);foggy=1}
   }
@@ -385,7 +415,7 @@ function scene2(now){
     const on=!calm&&jump>0&&jump<1;b.style.visibility=on?'visible':'hidden';if(!on)return;b.style.opacity=to*(1-bye);
     const o=projects[lay.small?(j?5:3):(j?7:3)],e=workLetters.end,x=T.offsetLeft+e.x+e.w*.5,y=T.offsetTop+e.y,tx=o.cx,ty=o.cy+(j?-1:1)*150*o.z,m=lay.small?tx+30*U:Math.max(x+50*U,(x+tx)/2);
     for(const k of b.firstElementChild.children){k.setAttribute('d',`M${x} ${y}C${m} ${y} ${m} ${ty} ${tx} ${ty}`);k.setAttribute('stroke-dasharray','4 10 7 10 14 300');k.setAttribute('stroke-dashoffset',49-jump*150)}});
-  const head=1-seg(p,.03,.16);show(h1,head);h1.style.transform=`translateY(${-(1-head)*60}px)`;{const e=$('contact').style,o=seg(y-endY,.45,1);e.opacity=o;e.visibility=o>.01?'visible':'hidden';e.pointerEvents=o>.6?'auto':'none';if(self.hLogo&&(o>.6||o<=.01)&&touchOn!==(o>.6)){touchOn=o>.6;hLogo(touchOn,still)}}
+  const head=1-seg(p,.03,.16);show(h1,head);h1.style.transform=`translateY(${-(1-head)*60}px)`;drawDoors(sec,dt,head);{const e=$('contact').style,o=seg(y-endY,.45,1);e.opacity=o;e.visibility=o>.01?'visible':'hidden';e.pointerEvents=o>.6?'auto':'none';if(self.hLogo&&(o>.6||o<=.01)&&touchOn!==(o>.6)){touchOn=o>.6;hLogo(touchOn,still)}}
   {const c=$('contact').style;if(y>endY)c.transform=`translateY(${(1-io(y-endY,.35,1.15))*vh*.5}px)`}$('shade').style.opacity=head;
   // the surge leaves the last letter and jumps to the main cube
   const hop=Math.max(...SURGE.map(t=>{const v=((sec%11)-t-RUN*.93)/.62;return v>0&&v<1?v:0})),sp=$('spark');show(sp,calm||!hop?0:head);
@@ -401,6 +431,9 @@ function size(){
   for(const [n,v] of Object.entries({u:U,t,n:clamp(a,.68,1.6),edge:edge+'px',bar:(vw<700?22:64*Math.max(1,a))+'px',logo:clamp(30*a,22,30)+'px',fw:FW+'px',fh:FH+'px',pw:1440*k+'px',px:vw*.72-1075*k+'px'}))R.setProperty('--'+n,v);
   slim=mix(720,694+scene.hero[0]*26,clamp((1000-vw)/500))+vw/s/2<1270;document.documentElement.classList.toggle('slim',slim);
   h1.style.left=edge+'px';h1.style.top=(vh-1009*s)/2+468*s+'px';
+  // side by side they are as wide as the headline; on phones the second one goes under the first
+  {const k=vw<700?1:0,top=h1.offsetTop+h1.offsetHeight+(k?16:24),room=vh-top-(small?32:24),bx=doors.map(o=>{const W=o.W=o.wide[k],a=-o.yaw*Math.PI/180,p=12*Math.PI/180;return[W*Math.cos(a)+DEEP*Math.sin(a),FACE*Math.cos(p)+(W*Math.sin(a)+DEEP*Math.cos(a))*Math.sin(p)]}),wide=k?Math.max(bx[0][0],bx[1][0]):bx[0][0]+bx[1][0]+GAP,tall=k?bx[0][1]+bx[1][1]+28:bx[0][1]+4,S=Math.max(.3,Math.min(Math.min(h1.offsetWidth,vw-2*edge)/wide,room/tall));
+  doors.forEach((o,i)=>{o.S=S;o.w=bx[i][0]*S;o.h=bx[i][1]*S;const e=o.b.style;e.width=o.w+'px';e.height=o.h+'px';e.left=edge+(i&&!k?(bx[0][0]+GAP)*S:0)+'px';e.top=top+(i?k?(bx[0][1]+28)*S:(bx[0][1]-bx[1][1])*S/2:0)+'px';e.setProperty('--cap',clamp(15/S,15,k?20:17)+'px')})}
   $('contact').style.left=(vw-$('contact').offsetWidth)/2+'px';$('contact').style.top=56+(vh-56-$('contact').offsetHeight)/2+'px';
   const b=$('about').style;b.left=(small?28:196*f)+'px';b.top=(small?84:170*f)+'px';
   if(fog){fog.size(FW,FH);foggy=0}
@@ -419,6 +452,7 @@ function size(){
   for(const l of letters.concat(workLetters)){l.x=l.s.offsetLeft+l.s.offsetWidth/2;l.y=l.s.offsetTop+l.s.offsetHeight/2;l.w=l.s.offsetWidth}
   for(const L of [letters,workLetters])L.end=L.reduce((m,l)=>l.x>m.x?l:m);
 }
+self.CUBES={cuboid,HALO,calm};
 // ---- opening a project ----
 // The card grows for 1.1 s, ease out, as in Figma (Project Open). The page dissolves in over its last moments, so the movement never stops.
 let op=null,seen=null;const PG=$('page'),bez=(x,a,b,c,d)=>{let t=x;for(let i=0;i<6;i++){const f=3*a*t*(1-t)**2+3*c*t*t*(1-t)+t**3-x,g=3*a*(1-t)*(1-3*t)+3*c*t*(2-3*t)+3*t*t||1;t-=f/g}return 3*b*t*(1-t)**2+3*d*t*t*(1-t)+t**3},easeOut=x=>x<=0?0:x>=1?1:bez(x,0,0,.58,1);
@@ -429,40 +463,84 @@ function showPage(o){
   const marks=page.nav.map(([label,g,at,y])=>{const b=document.createElement('button');b.style.top=y*k+'px';b.innerHTML=`<span>${label}</span>`;b.setAttribute('aria-label',label);b.onclick=()=>{PG.glide.to(place(g,at));PG.focus({preventScroll:true})};dots.append(b);return[b,g,at]});
   const mark=()=>{let on=0;marks.forEach(([,g,at],i)=>{if(place(g,at)<=PG.scrollTop+vh*.4)on=i});marks.forEach(([b],i)=>b.classList.toggle('at',i===on))};PG.onscroll=mark;mark();dots.classList.add('on');
 }
+const warm=id=>{const pg=PAGES[id];if(pg){const a=[],g=pg.segs[0];g.p.slice(0,3).forEach(l=>layer(l,a));g.s.slice(0,2).forEach(q=>q.l.forEach(l=>layer(l,a)));load(a)}};   // fetches the first pictures of a page while its cube turns
 function openProject(o,push=true){
   if(op)return;op={o,u:0,t:performance.now(),dir:1,from:document.activeElement,home:y};mouse.live=false;mouse.x=-1e4;
-  const pg=PAGES[PROJECTS[o.i][2]];if(pg){const a=[],g=pg.segs[0];g.p.slice(0,3).forEach(l=>layer(l,a));g.s.slice(0,2).forEach(q=>q.l.forEach(l=>layer(l,a)));load(a)}
+  warm(PROJECTS[o.i][2]);
   if(push)try{history.pushState({project:PROJECTS[o.i][2]},'','#'+PROJECTS[o.i][2])}catch(e){}
   if(calm){op.u=1;op.page=true;showPage(o)}
 }
 function closeProject(){
-  if(!op||!op.page||op.dir<0)return;PG.classList.remove('on');PG.classList.add('off');$('dots').className='';document.documentElement.classList.remove('reading');document.querySelector('header').classList.remove('light');op.dir=-1;op.t=performance.now();
+  if(!op||!op.page||op.dir<0)return;if(zoom)zoom();PG.classList.remove('on');PG.classList.add('off');$('dots').className='';document.documentElement.classList.remove('reading');document.querySelector('header').classList.remove('light');op.dir=-1;op.t=performance.now();
   if(calm){const f=op.from;op=null;f&&f.focus&&f.focus({preventScroll:true})}
 }
 const leave=()=>{if(history.state&&history.state.project)history.back();else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}closeProject()}};
-function swap(id){                                                     // from a card at the end of a page straight to another project
-  PG.classList.remove('on');op.o.card.style.cssText=op.o.card.style.cssText;try{history.replaceState({project:id},'','#'+id)}catch(e){}
-  setTimeout(()=>{if(!op)return;op.o=projects.find(q=>PROJECTS[q.i][2]===id);showPage(op.o)},300)}
+let zoom=null;                                                         // while a cube at the end of a page opens: calling it stops the movement
+function swap(id,c){                                                  // from the end of a page straight to another project. c: the cube that was clicked (next.js)
+  if(zoom)return;const next=projects.find(q=>PROJECTS[q.i][2]===id);try{history.replaceState(history.state&&history.state.project?{project:id}:null,'','#'+id)}catch(e){}
+  if(calm||!c){PG.classList.remove('on');setTimeout(()=>{if(!op)return;op.o=next;showPage(next)},300);return}
+  // The same opening as on Selected Works: one full turn while the cube grows to fill the screen, 1.1 s, and the page dissolves in from 0.9 s.
+  warm(id);const st=$('stage').getBoundingClientRect(),b=c.box.getBoundingClientRect(),{z:S,th,pi,cx,cy,D:D0,R:R0,glow:g0,side}=c.pose,x=b.left+cx,y0=b.top+cy-st.top,veil=document.createElement('div'),hold=document.createElement('span'),t0=performance.now(),C=c.card.style,pic=c.card.firstElementChild.style;
+  c.gone=true;hold.style.cssText=`display:block;width:${b.width}px;height:${b.height}px`;c.box.replaceWith(hold);c.box.style.cssText='position:absolute;left:0;top:0;width:0;height:0';veil.id='veil';veil.style.cssText=`top:${st.top}px;height:${vh}px`;veil.innerHTML='<i></i>';veil.append(c.box);PG.after(veil);
+  for(const t of ['wheel','touchmove'])veil.addEventListener(t,e=>e.preventDefault(),{passive:false});$('dots').className='';document.querySelector('header').classList.remove('light');
+  let raf=0,landed=false;zoom=()=>{cancelAnimationFrame(raf);veil.remove();zoom=null};
+  const frame=now=>{
+    const ms=now-t0,u=easeOut(ms/1100),spin=io(u,0,.92),A=mix(391.5*S,vw,u),H=mix(344.4*S,vh,u),q=cuboid(A,H,mix(D0,vw*.34,u),mix(th,-side*Math.PI*2,spin),Math.max(.0001,mix(pi,0,spin)),mix(x,vw/2,u),mix(y0,vh/2,u),mix(R0,.01,seg(u,.7,1))),glow=Math.max(g0,.7*seg(u,0,.4)),v=Math.round(26*glow)+6,t=Math.round(200+55*glow);
+    veil.firstElementChild.style.opacity=clamp(u*1.6);c.solid.setAttribute('d',q.edge);c.solid.setAttribute('fill',`rgb(${v},${v},${v})`);c.lines[0].setAttribute('d',q.edge);c.lines[1].setAttribute('d',q.inner);c.lines[1].style.opacity=q.side;
+    for(const l of c.lines){l.setAttribute('stroke',`rgb(${t},${t},${t})`);l.setAttribute('stroke-width',1.8+glow*.6)}c.halo.forEach((l,k)=>{l.setAttribute('d',q.edge);l.setAttribute('stroke-width',HALO[k][0]*Math.min(1.4,S));l.setAttribute('stroke-opacity',HALO[k][1]*glow)});
+    const W=A/S,Ht=H/S,px=10.5*(1-u),py=7.9*(1-u);C.visibility=q.c>.03?'inherit':'hidden';C.width=W+'px';C.height=Ht+'px';C.transform=`matrix(${S*q.c},${-S*q.s*q.sp},0,${S*q.cp},${q.tl.x},${q.tl.y})`;C.borderRadius=q.R/S+'px';
+    Object.assign(pic,{left:px+'px',top:py+'px',width:W-2*px+'px',height:Ht*mix(.8327,1,seg(u,0,.3))-py+'px',objectFit:'cover',borderRadius:10*(1-u)+'px'});c.card.lastElementChild.style.opacity=1-clamp(u*3);
+    if(ms>=900&&!landed){landed=true;veil.style.zIndex=7;PG.classList.remove('on');void PG.offsetWidth;op.o=next;showPage(next)}
+    if(ms>=1700)zoom();else raf=requestAnimationFrame(frame)};
+  frame(t0)}
+// Explore projects, one unbroken movement: the cuboid comes to the middle as a cube, as in My Journey, keeps expanding past the edges of the screen and dissolves.
+// Behind it the page is already at the start of Selected Works and scrolls itself, so the project cubes come in from above and below exactly as they do by hand.
+let resting=false;                                                    // true while the cube covers everything: the scene behind it is not drawn, which keeps the movement even
+function explore(){
+  if(op||zoom)return;if(calm)return go('work');
+  const o=doors[0],st=$('stage').getBoundingClientRect(),r=o.b.getBoundingClientRect(),P=o.pose,x0=r.left+P.cx,y0=r.top-st.top+P.cy,veil=document.createElement('div'),ghost=o.b.cloneNode(true),t0=performance.now(),mid=56+(vh-56)/2,side=Math.min(vw*.56,340,(vh-56)*.44),cap=parseFloat(o.b.style.getPropertyValue('--cap'));
+  const ease=(v,a,b)=>.5-.5*Math.cos(Math.PI*clamp((v-a)/(b-a))),zoomed=(a,b,k)=>a*(b/a)**k,from=7.32+JL,to=PLACES.work(),GO=1.2,RUNS=2.3;
+  veil.id='veil';veil.style.cssText=`top:${st.top}px;height:${vh}px`;veil.innerHTML='<i></i>';ghost.removeAttribute('id');ghost.tabIndex=-1;ghost.style.cssText=`position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:opacity;--cap:${cap}px`;const g=parts({},ghost);veil.append(ghost);$('track').after(veil);
+  o.gone=true;for(const t of ['wheel','touchmove'])veil.addEventListener(t,e=>e.preventDefault(),{passive:false});
+  let raf=0,landed=false,lifted=false;const mine=['wheel','touchstart','pointerdown','keydown'],hand=()=>{if(lifted)zoom()};   // once the cubes are arriving, the visitor's own scrolling takes over
+  for(const t of mine)addEventListener(t,hand,{passive:true});
+  zoom=()=>{cancelAnimationFrame(raf);veil.remove();o.gone=resting=false;for(const t of mine)removeEventListener(t,hand);zoom=null};
+  zoom.back=()=>{zoom();if(landed){scrollTo({top:0,behavior:'instant'});y=follow.y=0;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}};
+  const frame=now=>{
+    const l=(now-t0)/1000,set=ease(l,0,.85),grow=ease(l,.5,1.95),turn=ease(l,.7,1.85),u=Math.PI/180;
+    if(!lifted){
+      const A=zoomed(zoomed(o.W*P.z,side,set),vw*1.25,grow),H=zoomed(zoomed(FACE*P.z,side,set),vh*1.25,grow),D=zoomed(zoomed(DEEP*P.z,side,set),vw*.4,grow),th=mix(P.th,-34*u,set)*(1-turn),pi=mix(P.pi,22*u,set)*(1-turn);
+      paintDoor(g,A,H,D,Math.min(-.0001,th),Math.max(.0001,pi),mix(x0,vw/2,set),mix(mix(y0,mid,set),vh/2,turn),mix(mix(9*P.z,18,set),26,grow),mix(P.glow,.8,set));
+      ghost.style.setProperty('--cap',mix(cap,Math.min(cap,13),set)+'px');g.card.style.opacity=1-ease(l,1,1.65);g.card.querySelector('.cap').style.opacity=1-ease(l,.65,1.05);ghost.style.opacity=1-ease(l,1.35,2.05);
+      const back=veil.firstElementChild.style;back.opacity=l<1.3?ease(l,0,.6):1-ease(l,1.3,1.95);
+      resting=l>.03&&l<1.15;                                 // the opening screen stands still while it fades
+      if(l>=.65&&!landed){landed=true;scrollTo({top:from*vh*LEN,behavior:'instant'});y=follow.y=from;resting=false;draw(clock(now));resting=true;try{history.replaceState(null,'','#work')}catch(e){}}
+      if(l>=2.05){lifted=true;veil.remove()}}
+    if(l>GO)scrollTo({top:mix(from,to,ease(l,GO-.35,GO+RUNS))*vh*LEN,behavior:'instant'});
+    if(l>GO+RUNS)zoom();else raf=requestAnimationFrame(frame)};
+  frame(t0)}
+$('explore').onclick=explore;
+for(const e of ['mountain','portrait'])$(e).decode().catch(()=>{});   // ready before the scene behind the cube needs them
 function stepProject(now){
   if(!op)return;const ms=now-op.t;
   if(op.dir>0){op.u=easeOut(ms/1100);if(ms>=900&&!op.page){op.page=true;showPage(op.o)}}
   else{op.u=1-easeOut(ms/900);if(ms>=900){const f=op.from;op=null;f&&f.focus&&f.focus({preventScroll:true})}}
 }
-addEventListener('click',e=>{if(op||pushing||e.target.closest('header,#page,#dots,a,button,#contact,#menulist'))return;const mx=e.clientX,my=e.clientY-$('stage').getBoundingClientRect().top;
+addEventListener('click',e=>{if(op||pushing||zoom||e.target.closest('header,#page,#dots,a,button,#contact,#menulist'))return;const mx=e.clientX,my=e.clientY-$('stage').getBoundingClientRect().top;
   for(const o of [...projects].sort((a,b)=>b.z-a.z))if(o.shape&&probe.isPointInPath(o.shape,mx,my)){openProject(o);return}
   for(const o of journey.cubes)if(o.shape&&o.z>0&&probe.isPointInPath(o.shape,mx,my)){scrollTo({top:(J0+journey.at(o.i))*vh*LEN,behavior:calm?'auto':'smooth'});return}});
 for(const o of projects){o.cta.onclick=e=>{e.stopPropagation();openProject(o)};o.card.tabIndex=0;o.card.setAttribute('role','button');o.card.setAttribute('aria-label',`Open ${o.name}, ${PROJECTS[o.i][1]}`);o.card.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();openProject(o)}})}
 // Figma: clicking the logo navigates to the home screen, push from the bottom, 0.8 s.
 // From a project it returns to the spot the project was opened from (op.home), or to Selected Work if the visitor came in on a shared link. On the home screen itself it goes to the top.
-let leaveTo=null;$('logo').onclick=()=>{menu(false);if(!op){document.documentElement.classList.add('jump');setTimeout(()=>{scrollTo({top:0,behavior:'instant'});y=follow.y=0;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('jump')))},calm?0:120);return}home()};
+let leaveTo=null;$('logo').onclick=()=>{menu(false);if(zoom&&!op)zoom();if(!op){document.documentElement.classList.add('jump');setTimeout(()=>{scrollTo({top:0,behavior:'instant'});y=follow.y=0;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('jump')))},calm?0:120);return}home()};
 const home=()=>{
   const at0=leaveTo?leaveTo():op.home??PLACES.work(),keep=location.hash;
-  if(!op.page||op.dir<0||op.push)return;op.push=true;const R=document.documentElement;try{history.replaceState(null,'',location.pathname+location.search+(leaveTo?keep:''))}catch(e){}leaveTo=null;
+  if(!op.page||op.dir<0||op.push)return;if(zoom)zoom();op.push=true;const R=document.documentElement;try{history.replaceState(null,'',location.pathname+location.search+(leaveTo?keep:''))}catch(e){}leaveTo=null;
   $('dots').className='';document.querySelector('header').classList.remove('light');
   R.classList.add('pre');scrollTo({top:at0*vh*LEN,behavior:'instant'});op.o.card.style.opacity='';op=null;y=follow.y=at0;pushing=true;
   const end=()=>{R.classList.remove('push','pre','reading');PG.classList.remove('on','off');pushing=false;if(seen){seen.stop();seen=null}$('sheet').replaceChildren();$('logo').focus({preventScroll:true})};
   if(calm)return end();requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.add('push');R.classList.remove('pre');setTimeout(end,820)}))};let pushing=false;
-addEventListener('keydown',e=>{if(e.key=='Escape'&&op)leave()});
+addEventListener('keydown',e=>{if(e.key=='Escape'){if(op)leave();else if(zoom)(zoom.back||zoom)()}});
 addEventListener('popstate',e=>{const id=e.state&&e.state.project;if(op&&!id)closeProject();else if(!op&&PROJECTS.some(q=>q[2]===id))openProject(projects.find(q=>PROJECTS[q.i][2]===id),false)});
 for(const t of ['wheel','touchmove'])addEventListener(t,e=>{if(op&&!(op.page&&op.dir>0)&&e.cancelable)e.preventDefault()},{passive:false});
 {const o=projects.find(q=>'#'+PROJECTS[q.i][2]===location.hash);if(o){op={o,u:1,t:performance.now()-1100,dir:1,page:true};requestAnimationFrame(()=>showPage(o))}}   // a shared link opens the project directly
@@ -475,7 +553,7 @@ still=true;since=performance.now();setStill(false);lost=0;$('pause').onclick=()=
 // ---- going straight to a section: the top bar, the buttons and links such as #work ----
 const PLACES={about:()=>3.95,journey:()=>J0+journey.stepAt(0),cv:()=>J0+journey.cvAt(),work:()=>9.25+JL,contact:()=>endY+TAIL+JL};
 function go(id,focus){
-  menu(false);const to=PLACES[id];if(!to)return;const R=document.documentElement,land=()=>{scrollTo({top:to()*vh*LEN,behavior:'instant'});y=follow.y=to();if(id==='contact')$('contact').scrollIntoView&&0;
+  menu(false);const to=PLACES[id];if(!to)return;if(zoom&&!op)zoom();const R=document.documentElement,land=()=>{scrollTo({top:to()*vh*LEN,behavior:'instant'});y=follow.y=to();if(id==='contact')$('contact').scrollIntoView&&0;
     if(focus)setTimeout(()=>{const e=id==='work'?projects[0].card:null;e&&e.focus({preventScroll:true})},400)};
   try{history.replaceState(null,'','#'+id)}catch(e){}
   if(op){if(!op.page||op.dir<0||op.push)return;leaveTo=to;home();return}
