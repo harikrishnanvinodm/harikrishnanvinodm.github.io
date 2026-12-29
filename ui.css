@@ -68,3 +68,5 @@ nav button:after{content:"";position:absolute;left:50%;bottom:8px;width:64%;heig
 .nx-cta i{font-style:normal;--ny:-4px;animation:nudge 1.6s ease-in-out infinite}.still .nx-cta i{animation-play-state:paused}
 .nextbox.ink{color:#191919}.nextbox.ink p{color:#3d3a44}.nextbox.ink .nx-cta{background:#191919;color:#fff}.nextbox.ink .nx:hover .nx-cta{background:#3d3a44}
 @media(prefers-reduced-motion:reduce){.nx-cta i{animation:none}}
+/* Nuvo, closing photo: its top edge melts into the page. The photo file itself is as it is in Figma */
+#sheet [style*="nuvo-closing"],#sheet [src*="nuvo-closing"]{-webkit-mask-image:linear-gradient(#0000,#000 17%);mask-image:linear-gradient(#0000,#000 17%)}
